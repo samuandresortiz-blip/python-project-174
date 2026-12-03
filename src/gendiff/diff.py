@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+from gendiff.parser import parse_content
 
 
 INDENT_STEP = 4
@@ -115,10 +117,10 @@ def _format_plain(tree, parent_path=""):
 
 
 def generate_diff(first_file, second_file, format_name="stylish"):
-    with open(first_file, encoding="utf-8") as f1:
-        data1 = json.load(f1)
-    with open(second_file, encoding="utf-8") as f2:
-        data2 = json.load(f2)
+    path1 = Path(first_file)
+    path2 = Path(second_file)
+    data1 = parse_content(path1.read_text(encoding="utf-8"), path1.suffix)
+    data2 = parse_content(path2.read_text(encoding="utf-8"), path2.suffix)
     tree = _build_tree(data1, data2)
     if format_name == "stylish":
         return _format_stylish(tree)

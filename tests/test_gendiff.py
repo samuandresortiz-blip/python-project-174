@@ -24,3 +24,10 @@ def test_generate_diff_plain_format():
     file2 = Path(__file__).parent / "test_data" / "nested2.json"
     expected = (Path(__file__).parent / "test_data" / "expected_plain.txt").read_text(encoding="utf-8")
     assert generate_diff(file1, file2, "plain") == expected
+
+
+def test_generate_diff_yaml_files():
+    file1 = Path(__file__).parent / "test_data" / "file1.yml"
+    file2 = Path(__file__).parent / "test_data" / "file2.yml"
+    expected = (Path(__file__).parent / "fixtures" / "expected_flat.txt").read_text(encoding="utf-8")
+    assert generate_diff(file1, file2) == expected
