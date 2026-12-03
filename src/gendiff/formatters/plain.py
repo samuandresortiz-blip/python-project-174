@@ -10,7 +10,7 @@ def _format_value(value):
     return str(value)
 
 
-def format_plain(tree, parent_path=""):
+def _render_lines(tree, parent_path=""):
     lines = []
     for node in tree:
         key = node["key"]
@@ -31,5 +31,9 @@ def format_plain(tree, parent_path=""):
                 f"From {old_val} to {new_val}"
             )
         elif node_type == "nested":
-            lines.extend(format_plain(node["children"], prop_path))
-    return chr(10).join(lines)
+            lines.extend(_render_lines(node["children"], prop_path))
+    return lines
+
+
+def format_plain(tree):
+    return chr(10).join(_render_lines(tree))
