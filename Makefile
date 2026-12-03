@@ -2,7 +2,7 @@ install:
 	uv sync
 
 check:
-	uv check
+	uv lock --check
 
 lint:
 	uv run flake8 src tests
