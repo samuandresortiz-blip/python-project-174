@@ -7,6 +7,12 @@ def main():
     )
     parser.add_argument("first_file", help="First file to compare")
     parser.add_argument("second_file", help="Second file to compare")
+    parser.add_argument(
+        "-f",
+        "--format",
+        default="stylish",
+        help="set format of output",
+    )
     args = parser.parse_args()
 
 
