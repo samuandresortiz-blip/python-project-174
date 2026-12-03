@@ -2,32 +2,45 @@ from pathlib import Path
 from gendiff import generate_diff
 
 
-FIXTURES_DIR = Path(__file__).parent / "fixtures"
+BASE_DIR = Path(__file__).parent
+FIXTURES_DIR = BASE_DIR / "fixtures"
+TEST_DATA_DIR = BASE_DIR / "test_data"
+
+
+def _read_text(path):
+    return path.read_text(encoding="utf-8")
 
 
 def test_generate_diff_flat_json():
     file1 = FIXTURES_DIR / "file1.json"
     file2 = FIXTURES_DIR / "file2.json"
-    expected = (FIXTURES_DIR / "expected_flat.txt").read_text(encoding="utf-8")
+    expected = _read_text(FIXTURES_DIR / "expected_flat.txt")
     assert generate_diff(file1, file2) == expected
 
 
 def test_generate_diff_nested_json():
-    file1 = Path(__file__).parent / "test_data" / "nested1.json"
-    file2 = Path(__file__).parent / "test_data" / "nested2.json"
-    expected = (Path(__file__).parent / "test_data" / "expected_nested.txt").read_text(encoding="utf-8")
+    file1 = TEST_DATA_DIR / "nested1.json"
+    file2 = TEST_DATA_DIR / "nested2.json"
+    expected = _read_text(TEST_DATA_DIR / "expected_nested.txt")
     assert generate_diff(file1, file2) == expected
 
 
 def test_generate_diff_plain_format():
-    file1 = Path(__file__).parent / "test_data" / "nested1.json"
-    file2 = Path(__file__).parent / "test_data" / "nested2.json"
-    expected = (Path(__file__).parent / "test_data" / "expected_plain.txt").read_text(encoding="utf-8")
+    file1 = TEST_DATA_DIR / "nested1.json"
+    file2 = TEST_DATA_DIR / "nested2.json"
+    expected = _read_text(TEST_DATA_DIR / "expected_plain.txt")
     assert generate_diff(file1, file2, "plain") == expected
 
 
 def test_generate_diff_yaml_files():
-    file1 = Path(__file__).parent / "test_data" / "file1.yml"
-    file2 = Path(__file__).parent / "test_data" / "file2.yml"
-    expected = (Path(__file__).parent / "fixtures" / "expected_flat.txt").read_text(encoding="utf-8")
+    file1 = TEST_DATA_DIR / "file1.yml"
+    file2 = TEST_DATA_DIR / "file2.yml"
+    expected = _read_text(FIXTURES_DIR / "expected_flat.txt")
+    assert generate_diff(file1, file2) == expected
+
+
+def test_generate_diff_nested_yaml():
+    file1 = TEST_DATA_DIR / "nested1.yml"
+    file2 = TEST_DATA_DIR / "nested2.yml"
+    expected = _read_text(TEST_DATA_DIR / "expected_nested.txt")
     assert generate_diff(file1, file2) == expected
