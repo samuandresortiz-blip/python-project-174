@@ -44,3 +44,10 @@ def test_generate_diff_nested_yaml():
     file2 = TEST_DATA_DIR / "nested2.yml"
     expected = _read_text(TEST_DATA_DIR / "expected_nested.txt")
     assert generate_diff(file1, file2) == expected
+
+
+def test_generate_diff_plain_yaml_format():
+    file1 = TEST_DATA_DIR / "nested1.yml"
+    file2 = TEST_DATA_DIR / "nested2.yml"
+    expected = _read_text(TEST_DATA_DIR / "expected_plain.txt")
+    assert generate_diff(file1, file2, "plain") == expected
