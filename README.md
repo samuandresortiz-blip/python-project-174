@@ -1,38 +1,28 @@
-# Calculadora de diferencias
+# gendiff
 
-[![hexlet-check](https://github.com/samuandresortiz-blip/python-project-174/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/samuandresortiz-blip/python-project-174/actions)
-
-En este proyecto vas a trabajar con colecciones y estructuras en árbol. Aprenderás a leer y generar archivos JSON y YAML, escribirás pruebas con pytest y empezarás a programar usando TDD. Además, conocerás herramientas como la integración continua (CI) y te acercarás a prácticas modernas como la programación extrema (XP).
-
-Proyecto de aprendizaje de Códica: https://app.codica.la/programs/python
-Así debería funcionar: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
-
-## Stack
-
-- Python
+Herramienta CLI y biblioteca en Python para comparar dos archivos de configuración JSON y mostrar sus diferencias.
 
 ## Instalación
 
-<!-- Describa la instalación: clonación, dependencias, variables de entorno -->
-
 ```bash
-git clone https://github.com/samuandresortiz-blip/python-project-174.git
-cd python-project-174
+uv sync
 ```
 
-## Uso
+## Uso desde la terminal
 
-<!-- Agregue ejemplos de ejecución y una grabación de asciinema: esto es lo que miran los empleadores -->
+```bash
+uv run gendiff file1.json file2.json
+```
 
----
+## Uso desde Python
 
-<details>
-<summary>Pruebas automáticas de Códica</summary>
+```python
+from gendiff import generate_diff
 
-Las pruebas se ejecutan en cada commit. El archivo `.github/workflows/hexlet-check.yml` es el responsable de ejecutarlas: no lo elimine ni lo renombre, y no cambie el nombre del repositorio.
+diff = generate_diff("file1.json", "file2.json")
+print(diff)
+```
 
-</details>
+## Demostración con asciinema
 
-## Acerca de Códica
-
-[Códica](https://app.codica.la/) es una escuela de programación: programas de aprendizaje propios con práctica, apoyo de mentores y proyectos reales que quedan en su currículum. Este repositorio es uno de esos proyectos.
+Agrega aquí el enlace o reproductor de tu grabación en asciinema.
