@@ -15,4 +15,12 @@ build-backend = "uv_build"
 dev = [
     "flake8>=7.5.0",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
+
+[tool.coverage.run]
+branch = true
+source = ["gendiff"]
+
+[tool.coverage.report]
+fail_under = 80

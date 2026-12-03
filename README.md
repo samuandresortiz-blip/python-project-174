@@ -1,5 +1,7 @@
 # gendiff
 
+[![CI](https://github.com/samuandresortiz-blip/python-project-174/actions/workflows/ci.yml/badge.svg)](https://github.com/samuandresortiz-blip/python-project-174/actions/workflows/ci.yml)
+
 Herramienta CLI y biblioteca en Python para comparar dos archivos de configuración JSON y mostrar sus diferencias.
 
 ## Instalación

@@ -25,7 +25,7 @@ def _format_value(value, depth):
     for key in sorted(value.keys()):
         formatted = _format_value(value[key], depth + 1)
         lines.append(f"{inner_indent}{key}: {formatted}")
-    lines.append(f"{close_indent}}")
+    lines.append(f"{close_indent}}}")
     return chr(10).join(lines)
 
 
