@@ -51,3 +51,17 @@ def test_generate_diff_plain_yaml_format():
     file2 = TEST_DATA_DIR / "nested2.yml"
     expected = _read_text(TEST_DATA_DIR / "expected_plain.txt")
     assert generate_diff(file1, file2, "plain") == expected
+
+
+def test_generate_diff_json_format():
+    file1 = TEST_DATA_DIR / "nested1.json"
+    file2 = TEST_DATA_DIR / "nested2.json"
+    expected = _read_text(TEST_DATA_DIR / "expected_json.txt")
+    assert generate_diff(file1, file2, "json") == expected
+
+
+def test_generate_diff_json_yaml_format():
+    file1 = TEST_DATA_DIR / "nested1.yml"
+    file2 = TEST_DATA_DIR / "nested2.yml"
+    expected = _read_text(TEST_DATA_DIR / "expected_json.txt")
+    assert generate_diff(file1, file2, "json") == expected

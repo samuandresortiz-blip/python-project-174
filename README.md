@@ -15,6 +15,7 @@ uv sync
 ```bash
 uv run gendiff file1.json file2.json
 uv run gendiff -f plain file1.json file2.json
+uv run gendiff -f json file1.json file2.json
 ```
 
 ## Uso desde Python
