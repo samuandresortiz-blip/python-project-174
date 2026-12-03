@@ -27,4 +27,5 @@ print(diff)
 
 ## Demostración con asciinema
 
-Agrega aquí el enlace o reproductor de tu grabación en asciinema.
+[![asciicast](https://asciinema.org/a/TU_ID_CAST.svg)](https://asciinema.org/a/TU_ID_CAST)
+
